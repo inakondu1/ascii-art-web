@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head> 
+    <meta charset="UTF-8">
+    <title>ASCII ART WEB</title>
+</head>
+<body>
+    <h1>ASCII ART GENERATOR</h1>
+
+    <form action="/ascii-art" method="POST">
+
+        <label for="text">Enter your text here:</label><br>
+        <textarea id="text" name="text" rows="4" cols="50" required placeholder="Type your text here..."></textarea>
+        <br><br>
+        
+        <p>Choose a banner style:</p>
+
+        <input type="radio" id="standard" name="banner" value="standard" checked>
+        <label for="standard">Standard</label><br>
+
+        <input type="radio" id="shadow" name="banner" value="shadow"> 
+        <label for="shadow">Shadow</label><br>
+
+        <input type="radio" id="thinkertoy" name="banner" value="thinkertoy">
+        <label for="thinkertoy">Thinkertoy</label><br>
+
+        <br>
+        <button type="submit">Generate ASCII Art</button>
+    </form>
+
+    {{if .Result}}
+        <h2>Result:</h2>
+        <pre>{{.Result}}</pre>
+    {{end}}
+</body>
+</html>
